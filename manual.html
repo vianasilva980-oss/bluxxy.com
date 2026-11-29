@@ -123,7 +123,7 @@
               </div></div>
             </div>
             <div class="tour-lado">
-              <p class="tour-cont" id="tour-cont">Passo 1 de 20</p>
+              <p class="tour-cont" id="tour-cont">Passo 1 de 22</p>
               <h3 id="tour-titulo">Entrar no BLUXXY</h3>
               <p id="tour-texto">Carregando…</p>
               <div class="tour-barra" aria-hidden="true"><i id="tour-barra"></i></div>
@@ -199,10 +199,11 @@
             <li>Aponte para a tela e confirme. O computador entra sozinho, com uma sessão própria guardada no cofre do sistema.</li>
           </ol>
           <p>Tudo o que você faz no computador aparece no celular e vice-versa. As compras e o nível valem na conta, então também aparecem no computador. Para gravar áudio no computador, o sistema pode pedir para liberar o microfone. Por segurança, fotos e vídeos das conversas abrem só no celular — no computador aparecem borrados.</p>
+          <p>No computador o menu lateral leva a <b>Início</b>, <b>Praia Pública</b>, <b>Mensagens</b> e <b>Atividades</b>, e na parte de baixo ficam a <b>Central de ajustes</b> e a <b>Aparência</b> (tema claro/escuro, cor de destaque e opacidade do vidro). Seu perfil abre pelo cartão no topo do menu.</p>
         </section>
 
         <!-- ======================= 3. RADAR ======================= -->
-        <section id="radar" class="m-sec" data-busca="início inicio mar radar ligar desligar mapa barco ilhas distância milhas região notificações ancorar voltar">
+        <section id="radar" class="m-sec" data-busca="início inicio mar radar tela cheia bússola bussola modo do mar noite dia ligar desligar mapa barco ilhas distância milhas região notificações ancorar voltar">
           <div class="m-sec-cab"><span class="m-num">3</span><div><h2>Início: o mar e o radar</h2><p>A tela principal. Barcos são pessoas, ilhas são grupos.</p></div></div>
           <div class="m-duo">
             <figure class="cel" data-tela="cel-inicio"><div class="cel-moldura"><div class="cel-tela"><img src="assets/manual/cel-inicio.webp" alt="Tela Início com o mar, barcos e ilhas e o radar ligado" loading="lazy" width="585" height="1266" /></div></div><figcaption>Toque nos números ⓘ</figcaption></figure>
@@ -224,6 +225,14 @@
             <div>
               <h3>A lista do radar</h3>
               <p>Cada pessoa aparece com nome, idade, nível, embarcação e a <b>distância aproximada</b> (em degraus de 500 m). Direto da lista você manda uma <b>onda</b>, chama para conversar ou vê a pessoa no mar.</p>
+              <h3>Mapa em tela cheia e bússola</h3>
+              <ul class="m-lista-ok">
+                <li><b>Tela cheia</b>: o botão no canto do mar abre o mapa ocupando o app inteiro, com título e botões de zoom, <i>Ligar radar</i> e <i>Sair da tela cheia</i> no topo. Os botões nunca movem o seu barco: só um toque no mar navega.</li>
+                <li><b>Bússola</b> (N · E · S · O): aparece na tela cheia e gira conforme você navega.</li>
+                <li><b>Modo do mar</b>: automático (dia/noite), dia ou noite.</li>
+                <li><b>Como usar o mapa</b> (botão <i>?</i>): resume os gestos. No computador, setas ou WASD movem o barco, <i>Espaço</i> ancora, Ctrl + roda dá zoom.</li>
+                <li><b>Ligar radar</b>: com o radar desligado só você e a sua ilha aparecem. O aviso do estado fica no rodapé do mar, sem cobrir botões.</li>
+              </ul>
               <div class="m-dica"><b>🔒 Privacidade:</b> o radar nunca mostra coordenadas. Seu aparelho calcula uma área de ~550 m e só ela vai para o servidor.</div>
             </div>
             <figure class="cel" data-tela="cel-radar-lista"><div class="cel-moldura"><div class="cel-tela"><img src="assets/manual/cel-radar-lista.webp" alt="Lista No seu radar com pessoas e distâncias aproximadas" loading="lazy" width="585" height="1266" /></div></div><figcaption>No seu radar</figcaption></figure>
@@ -319,7 +328,7 @@
         </section>
 
         <!-- ======================= 8. PRAIA ======================= -->
-        <section id="praia" class="m-sec" data-busca="praia publicação publicar post feed seguir seguindo curtir repostar maré do dia stories 24 horas foto vídeo cidade">
+        <section id="praia" class="m-sec" data-busca="praia publicação publicar post feed seguir seguindo curtir repostar maré do dia stories 24 horas foto vídeo cidade área privada navegadores salvos puxar atualizar maré social barra lateral tendências">
           <div class="m-sec-cab"><span class="m-num">8</span><div><h2>Praia e Maré do dia</h2><p>O feed público do BLUXXY.</p></div></div>
           <div class="m-trio">
             <figure class="cel" data-tela="cel-praia"><div class="cel-moldura"><div class="cel-tela"><img src="assets/manual/cel-praia.webp" alt="Praia: Maré do dia no topo, caixa de publicar e o feed" loading="lazy" width="585" height="1266" /></div></div><figcaption>Praia</figcaption></figure>
@@ -332,7 +341,7 @@
                 <li data-k="texto"><b>O que está rolando</b> — escreva, anexe foto ou vídeo.</li>
                 <li data-k="vis"><b>Quem pode ver</b> — todos ou só quem segue você.</li>
                 <li data-k="publicar"><b>Publicar</b>.</li>
-                <li data-k="feed"><b>Feed</b> — curtir, comentar, repostar e salvar. Abas <i>Publicações · Seguindo · Perfil</i> no topo.</li>
+                <li data-k="feed"><b>Feed</b> — curtir, comentar, repostar e salvar. Abas <i>Publicações · Seguindo · Área privada</i> no topo. <b>Puxe a tela para baixo</b> para atualizar: a animação da Maré aparece logo abaixo das abas.</li>
               </ol>
               <h3>Maré do dia</h3>
               <ul class="m-lista-ok">
@@ -343,6 +352,10 @@
               </ul>
             </div>
           </div>
+          <h3>Área privada</h3>
+          <p>A terceira aba da Praia guarda o que é só seu: os <b>Navegadores salvos</b> (as pessoas que você guardou com o 💎 no cartão) e a <b>Maré</b> social, com quem você acompanha. Na Maré dá para filtrar por <i>Todos</i>, <i>Não sigo de volta</i> e <i>Não me segue</i> e buscar por nome.</p>
+          <p>O seu <b>perfil de praia</b> (publicações, vídeos, curtidas, seguidores e seguindo) abre pelo botão <b>Perfil</b> da barra de baixo, ou tocando no seu nome.</p>
+          <div class="m-dica"><b>🖥 No computador:</b> a Praia ganha uma coluna à direita com busca, <b>O que está rolando</b> (assuntos em alta) e <b>Quem navegar</b> (sugestões de perfis para seguir).</div>
           <div class="m-dica"><b>👁 Perfil de praia privado:</b> em <i>Ajustes de Perfil › Privacidade</i> você faz que só quem você aceitar como seguidor veja suas publicações.</div>
         </section>
 
@@ -354,6 +367,7 @@
             <div>
               <ul class="m-lista-ok">
                 <li><b>Atividade</b>: curtidas, repostagens, respostas, novos seguidores e <b>pedidos</b> (para seguir ou conversar). Aceite ou recuse direto daqui.</li>
+                <li><b>Avisos da conta</b>: aparecem na mesma lista quando seu <b>nível sobe</b>, uma <b>compra é ativada</b>, você <b>recebe um selo</b> ou uma <b>onda vira conexão</b>. Leia e marque como lido.</li>
                 <li><b>Visitas ao perfil</b>: quem passou pelo seu cartão. Você também aparece nas visitas dos outros — desligue em <i>Privacidade › Aparecer nas visitas</i>.</li>
                 <li><b>Suas ondas</b>: recebidas, enviadas e conexões (veja <a href="#ondas">Ondas</a>).</li>
               </ul>
@@ -374,15 +388,18 @@
                 <li data-k="cota"><b>Cota de mídia</b> — quantos vídeos e fotos você ainda pode abrir hoje.</li>
               </ol>
               <ol class="pontos" data-para="cel-conversa">
-                <li data-k="opcoes"><b>Opções</b> — liberar fotos privadas, apagar a conversa, bloquear ou denunciar.</li>
+                <li data-k="opcoes"><b>Opções</b> — liberar fotos privadas, <b>Me Encontre</b>, apagar a conversa (só para mim ou para nós dois), desfazer a conexão, bloquear ou denunciar.</li>
                 <li data-k="msgs"><b>Mensagens</b> — ✓ enviada, ✓✓ lida. Toque duas vezes (ou segure) numa mensagem para reagir: ❤️ 😂 😮 😢 🔥 👍.</li>
-                <li data-k="anexo"><b>Anexar</b> — foto ou vídeo de <b>visualização única</b>: abre uma vez e some.</li>
+                <li data-k="anexo"><b>Anexar</b> — foto ou vídeo de <b>visualização única</b>: abre uma vez e some. Ao lado fica o botão <b>📍 localização</b>, para enviar um ponto no mapa (veja abaixo).</li>
                 <li data-k="caixa"><b>Escreva</b> — a outra pessoa vê "digitando…".</li>
+                <li data-k="local"><b>Localização</b> — envia um ponto no mapa: aproximado por padrão, exato só com segunda confirmação; some em 24 h.</li>
                 <li data-k="mic"><b>Áudio</b> — toque para gravar (até 2 min) e toque de novo para enviar. <kbd>Esc</kbd> cancela no computador.</li>
                 <li data-k="enviar"><b>Enviar</b>.</li>
               </ol>
             </div>
           </div>
+          <div class="m-dica"><b>📍 Me Encontre:</b> em <i>Opções</i>, compartilhe a localização <b>ao vivo</b> com uma conexão, num mapa marinho. Só começa quando a outra pessoa <b>aceita</b>, dura pouco tempo e qualquer um dos dois encerra a qualquer momento. Expira sozinho. A precisão maior só vale durante o encontro; fora dele o app continua usando só a área aproximada.</div>
+          <div class="m-dica"><b>📍 Enviar localização:</b> toque no botão de localização ao lado do campo de mensagem. Por padrão vai só uma <b>área aproximada</b> (cerca de 180 m). O <b>ponto exato</b> só é enviado se você confirmar uma segunda vez. É um único ponto, não acompanha você, <b>some em 24 horas</b> e só pode ser enviado entre conexões. Quem enviou pode apagar a qualquer momento.</div>
           <div class="m-dica"><b>🛡 Capturas de tela:</b> por segurança, o app pode bloquear prints e gravação de tela nas conversas e nas mídias (no Android, o print sai preto).</div>
         </section>
 
@@ -452,6 +469,7 @@
                 <li data-k="foto"><b>Sua foto</b> — toque para ver ou trocar. Recorte redondo automático.</li>
                 <li data-k="nivel"><b>Nível e embarcação</b>.</li>
                 <li data-k="completo"><b>Seu perfil está X% completo</b> — atalhos para o que falta.</li>
+                <li><b>Selos</b> — os que você ganhou; escolha quais aparecem no seu cartão.</li>
                 <li data-k="ajuda"><b>Ajuda</b> — refazer o tour ou abrir este manual.</li>
               </ol>
             </div>
@@ -461,6 +479,7 @@
             <div class="m-card"><b>🎨 Avatar</b><p>Seu boneco desenhado: rosto, cabelo, roupa, acessórios e tom de pele pela escala de Fitzpatrick. Aparece quando você não tem foto.</p></div>
             <div class="m-card"><b>💬 Perguntas</b><p>Até 3 respostas (de 10 perguntas) para os outros tocarem em <b>Puxar assunto</b>.</p></div>
             <div class="m-card"><b>✅ Selo de verificado</b><p>Tire uma selfie fazendo o gesto sorteado. A equipe compara com suas fotos, aprova e <b>apaga a selfie</b>. O selo azul aparece no seu cartão.</p></div>
+            <div class="m-card"><b>🏅 Selos</b><p>Selos que você recebeu: <b>Verificado</b>, <b>Equipe</b>, <b>Apoiador</b>, <b>Pioneiro</b> e <b>Beta</b>. Você é avisado quando ganha um e, em <i>Ajustes de Perfil › Selos</i>, escolhe quais mostrar no seu cartão. Os selos não podem ser comprados: são concedidos pelo app ou pela equipe.</p></div>
             <div class="m-card"><b>🌊 Oceanos</b><p>Atlântico, Pacífico, Índico… são os seus grupos de identidade e preferência. Você escolhe onde busca e quem pode te encontrar.</p></div>
             <div class="m-card"><b>🧍 Corpo e identidade</b><p>Gênero, sexo, orientação, corpo e posição — cada item com a opção de mostrar ou esconder.</p></div>
             <div class="m-card"><b>❤️ Saúde</b><p>PrEP, Doxy-PEP e sorologia: totalmente opcionais e só aparecem se você quiser.</p></div>
@@ -482,6 +501,7 @@
                 <li><b>Perfil de praia privado</b>: só seguidores aceitos veem suas publicações.</li>
                 <li><b>Modo fantasma</b>: some do radar com um toque.</li>
                 <li><b>Bloquear</b>: vocês deixam de existir um para o outro. <b>Denunciar</b>: casos graves têm prioridade máxima.</li>
+                <li><b>Localização em células</b>: o app envia só o código de uma célula do mapa (~460 m por padrão), nunca latitude e longitude. Ficar mais perto exige ação sua: no <b>Me Encontre</b> (aceite dos dois, com prazo) e no <b>envio de localização no chat</b> (aproximada por padrão; exata só com segunda confirmação; some em 24 h) as coordenadas passam a ser guardadas, apenas enquanto durarem.</li>
                 <li><b>Proteção contra prints</b> nas conversas e mídias (Android e Windows).</li>
                 <li><b>Mídia de visualização única</b> e limite diário de aberturas.</li>
                 <li><b>Notificações discretas</b>: sem o conteúdo da mensagem.</li>
@@ -571,6 +591,11 @@
             <div><dt>Maré do dia</dt><dd>Fotos e textos que somem em 24 horas.</dd></div>
             <div><dt>Oceanos</dt><dd>Grupos de identidade e preferência que você escolhe.</dd></div>
             <div><dt>Modo fantasma</dt><dd>Navegar sem aparecer no radar.</dd></div>
+            <div><dt>Navegadores salvos</dt><dd>Pessoas que você guardou (💎) na Área privada da Praia.</dd></div>
+            <div><dt>Selo</dt><dd>Marca no seu cartão: Verificado, Equipe, Apoiador, Pioneiro ou Beta. Você escolhe quais mostrar.</dd></div>
+            <div><dt>Localização no chat</dt><dd>Um ponto no mapa enviado a uma conexão: aproximado por padrão, exato só com confirmação, some em 24 h.</dd></div>
+            <div><dt>Me Encontre</dt><dd>Localização ao vivo, temporária, só entre duas conexões que aceitaram.</dd></div>
+            <div><dt>Bússola</dt><dd>Indicador N · E · S · O do mapa em tela cheia.</dd></div>
           </dl>
         </section>
 
