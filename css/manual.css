@@ -254,3 +254,12 @@ mark.m-achado { background: rgba(53, 216, 245, .3); color: inherit; border-radiu
   .m-tabela td:last-child { padding-top: 6px; }
 }
 .m-conteudo, .m-sec { min-width: 0; max-width: 100%; }
+
+/* emblemas dos níveis e embarcações em tamanho real (seção 4) */
+.m-nivel-ic img { width: 56px; height: 56px; display: block; margin: 0 auto 2px; }
+.m-nota-topo { margin: -4px 0 12px; color: var(--muted); font-size: 14px; }
+.m-barcos { display: flex; flex-direction: column; gap: 14px; padding: 18px; margin: 0 0 18px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(53,216,245,.07), rgba(0,77,255,.05)), var(--surface); }
+.m-barco { width: var(--w, 100%); min-width: 74px; }
+.m-barco img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+.m-barco small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.m-barco small b { color: var(--text); }

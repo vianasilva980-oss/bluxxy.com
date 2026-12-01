@@ -1,0 +1,268 @@
+/* Capa do farol (js/capa-farol.js) — mar, farol, dia/noite, fase da lua e signos */
+.capa-farol{--cor-acento:#1678ef;position:relative;overflow:hidden;isolation:isolate;width:100%;height:340px;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);background:linear-gradient(180deg,#0b2a52,#0a4a7a 60%,#0d6f94)}
+@media(max-width:900px){.capa-farol{height:300px}}
+@media(max-width:560px){.capa-farol{height:260px;border-radius:18px}}
+/* ===== Capa líquida (js/capa-liquida.js): mar de 3 camadas, no estilo da barra de baixo ===== */
+.capa-liq{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.capa-liq .cl-fundo{fill:color-mix(in srgb,var(--cor-acento,#1464ff) 55%,#7fd6e0);opacity:.30}
+.capa-liq .cl-meio{fill:color-mix(in srgb,var(--cor-acento,#1464ff) 62%,#35d8f5);opacity:.40}
+.capa-liq .cl-frente{fill:color-mix(in srgb,var(--cor-acento,#1464ff) 38%,#041a33);opacity:.72}
+.capa-liq .cl-borda{fill:none;stroke:rgba(212,251,245,.55);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.capa-liq .cl-brilho{fill:none;stroke-width:2;stroke-linecap:round;opacity:.75}
+/* quando o líquido novo está ativo, some o mar antigo (duas ondas em CSS) */
+.capa-liq-on:not(.com-capa)::before,.capa-liq-on:not(.com-capa)::after{display:none!important}
+.capa-liq-on.com-capa .capa-liq{display:none}
+
+/* ilha com farol aceso na capa */
+.capa-liq .cl-morro{fill:color-mix(in srgb,#06213f 78%,var(--cor-acento,#1464ff));opacity:.97}
+.capa-liq .cl-areia{fill:color-mix(in srgb,#e9d9a8 38%,#0c3a52);opacity:.95}
+.capa-liq .cl-tronco{fill:#2a1f1a}
+.capa-liq .cl-folha{fill:#0f5a46;stroke:#0f5a46;stroke-width:.6;stroke-linejoin:round}
+.capa-liq .cl-torre{fill:#f1f6ff}
+.capa-liq .cl-faixa{fill:var(--cor-acento,#1464ff)}
+.capa-liq .cl-galeria{fill:#16314f}
+.capa-liq .cl-vidro{fill:#ffe9a0}
+.capa-liq .cl-telhado{fill:#c93a58}
+.capa-liq .cl-porta{fill:#16314f}
+.capa-liq .cl-lampada{fill:#fffbe0}
+.capa-liq .cl-feixes{mix-blend-mode:screen;filter:blur(.8px)}
+html.sem-anim-farol .capa-liq .cl-feixes{display:none}
+
+/* torre do farol (desenhada do zero) */
+.capa-liq .cl-torre{filter:drop-shadow(0 0 2.5px rgba(255,236,170,.35))}
+.capa-liq .cl-t-corpo,.capa-liq .cl-t-galeria,.capa-liq .cl-t-base,.capa-liq .cl-t-cornija,.capa-liq .cl-t-pinaculo,.capa-liq .cl-t-bola{fill:#f6faff}
+.capa-liq .cl-t-faixa{fill:var(--cor-acento,#1464ff)}
+.capa-liq .cl-t-sombra{fill:#06213f;opacity:.2}
+.capa-liq .cl-t-detalhe{fill:#16314f}
+.capa-liq .cl-t-apoio{fill:#16314f;opacity:.55}
+.capa-liq .cl-t-grade{fill:none;stroke:#f6faff;stroke-width:.9;stroke-linecap:round}
+.capa-liq .cl-t-vidro{fill:#ffe9a0}
+.capa-liq .cl-t-esquadria{fill:none;stroke:#f6faff;stroke-width:1;stroke-linejoin:round}
+.capa-liq .cl-t-telhado{fill:#c93a58}
+
+.capa-liq .cl-t-faixa{fill:#16356b}
+.capa-liq .cl-t-janela{fill:#ffe9a0}
+.capa-liq .cl-t-degrau{fill:#c9d6e8}
+.capa-liq .cl-t-telhado{fill:#1b2f5c}
+
+.capa-liq .cl-t-plat{fill:#9fb3cf}
+.capa-liq .cl-pedra{fill:#3a5378}
+.capa-liq .cl-pedra2{fill:#2c4467}
+.capa-liq .cl-musgo{fill:#2f8a5b}
+.capa-liq .cl-t-faixa{fill:#1e5bd6}
+
+.capa-liq .cl-r1{fill:#46679a}
+.capa-liq .cl-r2{fill:#325481}
+.capa-liq .cl-r3{fill:#203c63}
+.capa-liq .cl-pedra2{fill:#2a4670}
+.capa-liq .cl-musgo{fill:#2f9a63}
+
+.capa-liq .cl-espuma{fill:#eaf6ff}
+.capa-liq .cl-agua-pedra{fill:#1a62c8;opacity:.78}
+.capa-liq .cl-crista{fill:none;stroke:#eaf6ff;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;opacity:.92}
+.capa-liq .cl-gota{fill:#eaf6ff;opacity:0}
+
+/* pedras angulares do penhasco */
+.capa-liq .cl-r0{fill:#8fa9d0}
+.capa-liq .cl-r1{fill:#6784b5}
+.capa-liq .cl-r1d{fill:#4d6a9b}
+.capa-liq .cl-r2{fill:#3f5c8d}
+.capa-liq .cl-r2d{fill:#304b78}
+.capa-liq .cl-r3{fill:#233f69}
+.capa-liq .cl-fenda{fill:none;stroke:#14264a;stroke-width:.9;stroke-linejoin:round;stroke-linecap:round;opacity:.8}
+.capa-liq .cl-realce{fill:none;stroke:#c5d7f0;stroke-width:.8;stroke-linejoin:round;stroke-linecap:round;opacity:.85}
+.capa-liq .cl-musgo{fill:#3aa56b}
+
+.capa-liq .cl-agua-pedra{opacity:.6}
+.capa-liq .cl-agua-pedra{opacity:.38}
+
+/* mar: carneirinhos na crista e brilhos na superfície */
+.capa-liq .cl-borda{stroke:rgba(240,252,255,.9);stroke-width:2;stroke-dasharray:10 24 4 20 16 38;stroke-linecap:round}
+.capa-liq .cl-brilho{stroke-width:1.2;opacity:.5}
+.capa-liq .cl-glint{fill:none;stroke:#dff6ff;stroke-width:1.1;stroke-linecap:round;opacity:0}
+.capa-liq .cl-borda{stroke:rgba(240,252,255,.6);stroke-width:1.5;stroke-dasharray:5 34 2 26 9 52}
+.capa-liq .cl-glint{stroke-width:.9}
+
+.capa-liq .cl-crista,.capa-liq .cl-espuma{display:none}
+.capa-liq .cl-bolha{fill:#eaf6ff;opacity:0}
+
+/* ===== cena dia/noite da capa: tudo guiado pela variável --dia (0 = noite, 1 = dia), animada em JS ===== */
+.capa-liq{--dia:0}
+.capa-liq .cl-nuvem{fill:color-mix(in srgb,#fff calc(var(--dia)*100%),#8fb4ee);opacity:calc(.2 + .75*var(--dia))}
+.capa-liq .cl-sol-disco{fill:#ffd24d}
+.capa-liq .cl-sol-brilho{fill:#fff0a8}
+.capa-liq .cl-raios path{stroke:rgba(255,236,150,.85);stroke-width:2;stroke-linecap:round}
+.capa-liq .cl-lua-escura{fill:rgba(150,170,215,.26)}
+.capa-liq .cl-lua-clara{fill:#f3efd6}
+/* mar */
+.capa-liq .cl-fundo{fill:color-mix(in srgb,#8fd6f0 calc(var(--dia)*100%),color-mix(in srgb,var(--cor-acento,#1464ff) 55%,#7fd6e0));opacity:calc(.30 + .45*var(--dia))}
+.capa-liq .cl-meio{fill:color-mix(in srgb,#39a8de calc(var(--dia)*100%),color-mix(in srgb,var(--cor-acento,#1464ff) 62%,#35d8f5));opacity:calc(.40 + .40*var(--dia))}
+.capa-liq .cl-frente{fill:color-mix(in srgb,#1d84cc calc(var(--dia)*100%),color-mix(in srgb,var(--cor-acento,#1464ff) 38%,#041a33));opacity:calc(.72 + .18*var(--dia))}
+.capa-liq .cl-brilho{opacity:calc(.5 + .25*var(--dia))}
+.capa-liq .cl-agua-pedra{fill:color-mix(in srgb,#39a8de calc(var(--dia)*100%),#1a62c8);opacity:.38}
+/* penhasco e farol */
+.capa-liq .cl-r0{fill:color-mix(in srgb,#e3ecf6 calc(var(--dia)*100%),#8fa9d0)}
+.capa-liq .cl-r1{fill:color-mix(in srgb,#bccddf calc(var(--dia)*100%),#6784b5)}
+.capa-liq .cl-r1d{fill:color-mix(in srgb,#a3b6cf calc(var(--dia)*100%),#4d6a9b)}
+.capa-liq .cl-r2{fill:color-mix(in srgb,#8a9fbc calc(var(--dia)*100%),#3f5c8d)}
+.capa-liq .cl-r2d{fill:color-mix(in srgb,#73879f calc(var(--dia)*100%),#304b78)}
+.capa-liq .cl-r3{fill:color-mix(in srgb,#5d7190 calc(var(--dia)*100%),#233f69)}
+.capa-liq .cl-fenda{stroke:color-mix(in srgb,#3c4e69 calc(var(--dia)*100%),#14264a)}
+.capa-liq .cl-realce{stroke:color-mix(in srgb,#fff calc(var(--dia)*100%),#c5d7f0)}
+.capa-liq .cl-musgo{fill:color-mix(in srgb,#55bf72 calc(var(--dia)*100%),#3aa56b)}
+.capa-liq .cl-folha{fill:color-mix(in srgb,#2a9a63 calc(var(--dia)*100%),#0f5a46);stroke:color-mix(in srgb,#2a9a63 calc(var(--dia)*100%),#0f5a46)}
+.capa-liq .cl-t-vidro{fill:color-mix(in srgb,#c6e8f8 calc(var(--dia)*100%),#ffe9a0)}
+.capa-liq .cl-torre{filter:drop-shadow(0 0 calc(2.5px*(1 - var(--dia))) rgba(255,236,170,.35))}
+/* botão da cena (automático / dia / noite) */
+.cl-cena-btn{position:absolute;right:10px;top:10px;z-index:4;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(6,20,46,.42);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,transform .15s}
+.cl-cena-btn:hover{background:rgba(6,20,46,.62)}
+.cl-cena-btn:active{transform:scale(.92)}
+.cl-cena-btn svg{width:18px;height:18px;display:none}
+.cl-cena-btn[data-modo="auto"] .ic-auto,.cl-cena-btn[data-modo="dia"] .ic-dia,.cl-cena-btn[data-modo="noite"] .ic-noite{display:block}
+.cl-cena-btn[data-modo="dia"]{color:#ffe27a}
+.cl-cena-txt{position:absolute;right:0;top:120px;white-space:nowrap;font:600 11px system-ui,sans-serif;padding:3px 9px;border-radius:10px;background:rgba(6,20,46,.65);color:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+.cl-cena-btn.mostra .cl-cena-txt{opacity:1}
+.capa-liq-on.com-capa .cl-cena-btn{display:none}
+
+/* botão "i" + janela da fase da lua */
+.cl-info-btn,.cl-signo-btn{position:absolute;right:10px;top:48px;z-index:4;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(6,20,46,.42);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,transform .15s}
+.cl-signo-btn{top:86px}
+.cl-info-btn:hover,.cl-signo-btn:hover{background:rgba(6,20,46,.62)}
+.cl-info-btn:active,.cl-signo-btn:active{transform:scale(.92)}
+.cl-info-btn svg,.cl-signo-btn svg{width:18px;height:18px}
+.capa-liq-on.com-capa .cl-info-btn,.capa-liq-on.com-capa .cl-signo-btn{display:none}
+.cl-luainfo{padding:16px 18px 20px;display:grid;gap:10px;color:inherit}
+.cl-li-topo{display:flex;align-items:center;gap:16px}
+.cl-li-svg{width:92px;height:92px;flex:none}
+.cl-li-halo{fill:rgba(214,228,255,.14)}
+.cl-li-escura{fill:rgba(150,170,215,.28)}
+.cl-li-clara{fill:#f3efd6}
+.cl-li-id{display:grid;gap:3px}
+.cl-li-nome{font-size:20px;font-weight:700}
+.cl-li-sub{font-size:13px;opacity:.75}
+.cl-li-txt,.cl-li-hoje,.cl-li-mare,.cl-li-nota{margin:0;font-size:14px;line-height:1.45}
+.cl-li-mare{opacity:.9}
+.cl-li-nota{font-size:12px;opacity:.65}
+.cl-luainfo h4{margin:6px 0 0;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+.cl-li-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cl-li-lista li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(127,160,220,.14);font-size:14px}
+.cl-li-lista b{font-weight:600;text-transform:capitalize}
+.cl-li-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.cl-li-cartao{width:100%;max-width:380px;border-radius:20px;background:#0a1a3a;color:#fff;font-family:system-ui,sans-serif;max-height:90vh;overflow:auto}
+.cl-li-fechar{display:block;margin:0 18px 18px auto;padding:8px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer}
+
+.cl-li-hoje{padding:9px 12px;border-radius:12px;background:rgba(127,160,220,.14)}
+
+/* signos do horóscopo */
+.bx-janela-signos{max-width:640px}
+.sg-mes,.sg-tela{padding:16px 18px 22px;display:grid;gap:12px;color:inherit;align-content:start}
+.sg-topo{display:flex;align-items:center;gap:16px}
+.sg-emb{--sg:#8e5fd1;width:58px;height:58px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;color:#fff;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--sg) 70%,#fff),var(--sg));box-shadow:0 6px 18px color-mix(in srgb,var(--sg) 45%,transparent)}
+.sg-emb.grande{width:76px;height:76px;font-size:40px}
+.sg-id{display:grid;gap:3px}
+.sg-rot{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.sg-nome{font-size:24px;font-weight:700}
+.sg-sub{font-size:13px;opacity:.75}
+.sg-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sg-chip{padding:5px 11px;border-radius:999px;background:rgba(127,160,220,.16);font-size:13px;border:0;color:inherit;font-family:inherit}
+.sg-chip.forte{background:rgba(127,160,220,.26);font-weight:600}
+.sg-chip.ir{cursor:pointer;border:1px solid rgba(127,160,220,.35);background:transparent}
+.sg-chip.ir:hover{background:rgba(127,160,220,.2)}
+.sg-txt,.sg-hoje,.sg-mar,.sg-intro,.sg-aviso{margin:0;font-size:14px;line-height:1.5}
+.sg-hoje{padding:9px 12px;border-radius:12px;background:rgba(127,160,220,.14)}
+.sg-mar{padding:9px 12px;border-radius:12px;background:rgba(127,160,220,.1)}
+.sg-aviso{font-size:12px;opacity:.6}
+.sg-btn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:13px 16px;border-radius:14px;border:0;cursor:pointer;font:600 15px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#6a4bd8,#2f6bff)}
+.sg-btn:active{transform:scale(.99)}
+.sg-tela h4,.sg-mes h4{margin:6px 0 0;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+.sg-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sg-card{--sg:#8e5fd1;position:relative;display:grid;justify-items:center;gap:2px;padding:14px 6px 12px;border-radius:16px;border:1px solid rgba(127,160,220,.25);background:rgba(127,160,220,.1);color:inherit;cursor:pointer;font-family:inherit}
+.sg-card:hover{background:rgba(127,160,220,.2)}
+.sg-card-g{font-size:30px;line-height:1.1;color:var(--sg)}
+.sg-card b{font-size:14px}
+.sg-card small{font-size:11px;opacity:.7}
+.sg-card em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sg)}
+.sg-card.atual{border-color:var(--sg);box-shadow:0 0 0 1px var(--sg) inset}
+.sg-volta{justify-self:start;border:0;background:rgba(127,160,220,.16);color:inherit;padding:7px 13px;border-radius:999px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.sg-duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sg-bloco ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
+.sg-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.sg-cartao{width:100%;max-width:420px;border-radius:20px;background:#0a1a3a;color:#fff;font-family:system-ui,sans-serif;max-height:90vh;overflow:auto}
+.sg-fechar{display:block;margin:0 18px 18px auto;padding:8px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer}
+@media (max-width:420px){.sg-grade{gap:8px}.sg-duas{grid-template-columns:1fr}}
+
+/* encaixe no topo do site */
+.hero-visual.hero-capa{display:block;min-height:0;height:auto;width:100%;margin:0;justify-self:stretch}
+.hero-visual.hero-capa .capa-farol{height:360px}
+@media(max-width:900px){.hero-visual.hero-capa .capa-farol{height:300px}}
+@media(max-width:560px){.hero-visual.hero-capa{margin:0 0 14px}.hero-visual.hero-capa .capa-farol{height:250px}}
+
+.capa-liq .cl-leito{fill:color-mix(in srgb,#b7a77c calc(var(--dia)*100%),#102c4a)}
+.capa-liq .cl-leito-pedra{fill:color-mix(in srgb,#6f7f88 calc(var(--dia)*100%),#0b2038)}
+@media(min-width:901px){
+.hero{min-height:620px;display:flex;align-items:center;padding:90px 0 120px}
+.hero > .container{position:static;z-index:auto;width:min(1120px,calc(100% - 40px))}
+.hero-grid{grid-template-columns:1fr!important;position:relative;z-index:2}
+.hero-copy{max-width:560px;position:relative;z-index:2}
+.hero-visual.hero-capa{position:static;z-index:auto}
+.hero-visual.hero-capa .capa-farol{position:absolute;inset:0;height:auto;width:100%;border-radius:0;border:0;box-shadow:none;z-index:0}
+.hero-visual.hero-capa::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,15,29,.94) 0,rgba(6,15,29,.82) 34%,rgba(6,15,29,.15) 68%,transparent 100%)}
+.mare{display:none}
+.cl-cena-btn,.cl-info-btn,.cl-signo-btn{z-index:5}
+}
+/* líquido mais opaco (menos transparente) */
+.capa-liq .cl-fundo{opacity:calc(.58 + .32*var(--dia))}
+.capa-liq .cl-meio{opacity:calc(.72 + .22*var(--dia))}
+.capa-liq .cl-frente{opacity:calc(.93 + .05*var(--dia))}
+/* profundidade: quanto mais longe, mais escuro e opaco; a onda da frente é a mais clara */
+.capa-liq .cl-fundo{fill:color-mix(in srgb,#2b7fbd calc(var(--dia)*100%),#0a2f5e);opacity:.97}
+.capa-liq .cl-meio{fill:color-mix(in srgb,#46a0d8 calc(var(--dia)*100%),#12529e);opacity:.96}
+.capa-liq .cl-frente{fill:color-mix(in srgb,#74c3ec calc(var(--dia)*100%),#2178cc);opacity:.95}
+/* botão e janela "Ajustar o mar" */
+.cl-conf-btn{position:absolute;right:10px;top:124px;z-index:4;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(6,20,46,.42);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(2px)}
+.cl-conf-btn:hover{background:rgba(6,20,46,.62)}.cl-conf-btn:active{transform:scale(.92)}.cl-conf-btn svg{width:18px;height:18px}
+.capa-liq-on.com-capa .cl-conf-btn{display:none}
+.cl-cena-txt{top:158px!important}
+.cl-mar{display:grid;gap:14px;padding:6px 4px 0;min-width:min(320px,80vw)}
+.cl-mar-t{margin:0;font-size:13px;opacity:.8}
+.cl-mar-l{display:grid;gap:6px;font-size:13.5px}.cl-mar-l span{display:flex;justify-content:space-between;gap:10px}.cl-mar-l b{font-weight:700}
+.cl-mar input[type=range]{width:100%;accent-color:#35d8f5}
+.cl-mar-reset{justify-self:start;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.cl-mar-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cl-mar-seg button{padding:8px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:12.5px;cursor:pointer}
+.cl-mar-seg button.on{border-color:#35d8f5;background:rgba(53,216,245,.2);font-weight:700}
+.cl-mar small{opacity:.7;font-size:12px;line-height:1.35}
+
+/* emblema do BLUXXY sobre o título */
+.hero-emblema{display:block;width:84px;height:84px;object-fit:contain;margin:0 0 10px;filter:drop-shadow(0 0 22px rgba(53,216,245,.55))}
+@media(max-width:560px){.hero-emblema{width:60px;height:60px;margin-bottom:6px}}
+
+/* ===== tema do site acompanhando o céu da capa: --td vai de 0 (noite) a 1 (dia) e as cores se misturam aos poucos ===== */
+:root{
+  --td:0;
+  --tt:0;   /* 0 = texto claro (noite), 1 = texto escuro (dia): troca de uma vez no meio da transição, quando o fundo está num tom médio em que os dois lados se leem bem */
+  --bg:color-mix(in srgb,#eaf4ff calc(var(--td)*100%),#060f1d);
+  --bg-soft:color-mix(in srgb,#dcecfb calc(var(--td)*100%),#0a1830);
+  --surface:color-mix(in srgb,rgba(255,255,255,.72) calc(var(--tt)*100%),rgba(255,255,255,.04));
+  --surface-2:color-mix(in srgb,rgba(255,255,255,.88) calc(var(--td)*100%),rgba(255,255,255,.06));
+  --fg:color-mix(in srgb,#0b1b33 calc(var(--tt)*100%),#e8f1ff);
+  --muted:color-mix(in srgb,#42597b calc(var(--tt)*100%),#9fb3cc);
+  --accent-2:color-mix(in srgb,#0a78bd calc(var(--tt)*100%),#35d8f5);
+  --line:color-mix(in srgb,#bcd3ee calc(var(--tt)*100%),#1e3352);
+  --ok:color-mix(in srgb,#0f9a68 calc(var(--td)*100%),#43d6a0);
+  --shadow:0 20px 50px rgba(calc(20*var(--td)),calc(60*var(--td)),calc(110*var(--td)),calc(.35 - .17*var(--td)));
+}
+body{background:radial-gradient(1000px 500px at 10% -10%,rgba(53,calc(216 - 48*var(--td)),245,calc(.12 + .08*var(--td))),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(22,120,239,calc(.18 - .02*var(--td))),transparent 55%),var(--bg)}
+.site-header{background:color-mix(in srgb,rgba(234,244,255,.9) calc(var(--tt)*100%),rgba(6,15,29,.75));border-bottom-color:color-mix(in srgb,rgba(120,160,210,.5) calc(var(--td)*100%),rgba(30,51,82,.7))}
+.mobile-nav{background:color-mix(in srgb,rgba(234,244,255,.96) calc(var(--td)*100%),rgba(6,15,29,.96));border-bottom-color:color-mix(in srgb,rgba(120,160,210,.5) calc(var(--td)*100%),rgba(30,51,82,.7))}
+.section-alt{background:linear-gradient(180deg,color-mix(in srgb,rgba(255,255,255,.55) calc(var(--td)*100%),rgba(10,24,48,.35)),color-mix(in srgb,rgba(255,255,255,.2) calc(var(--td)*100%),rgba(10,24,48,.1)));border-top-color:color-mix(in srgb,rgba(120,160,210,.35) calc(var(--td)*100%),rgba(30,51,82,.4));border-bottom-color:color-mix(in srgb,rgba(120,160,210,.35) calc(var(--td)*100%),rgba(30,51,82,.4))}
+.site-footer{border-top-color:color-mix(in srgb,rgba(120,160,210,.45) calc(var(--td)*100%),rgba(30,51,82,.6))}
+.page-hero{border-bottom-color:color-mix(in srgb,rgba(120,160,210,.35) calc(var(--td)*100%),rgba(30,51,82,.4))}
+.hero-visual.hero-capa::after{background:linear-gradient(90deg,rgba(6,15,29,.95) 0,rgba(6,15,29,.9) 45%,rgba(6,15,29,.5) 66%,transparent 100%);opacity:calc(1 - var(--tt))}
+.hero-visual.hero-capa::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(234,244,255,.96) 0,rgba(234,244,255,.92) 45%,rgba(234,244,255,.5) 66%,transparent 100%);opacity:var(--tt)}
+.brand-logo,.hero-emblema{filter:invert(var(--tt)) brightness(calc(1 - .6*var(--tt))) sepia(var(--tt)) hue-rotate(calc(175deg*var(--tt))) saturate(calc(1 + 2.2*var(--tt))) drop-shadow(0 0 20px rgba(53,216,245,calc(.55 - .3*var(--td))))}
+code{background:color-mix(in srgb,rgba(11,27,51,.07) calc(var(--td)*100%),rgba(255,255,255,.06))}
+.mare .tras{fill:color-mix(in srgb,#4aa9c4 calc(var(--td)*100%),#2f9fb0);opacity:calc(.35 + .1*var(--td))}
+
+html.tt-claro{--tt:1}
+.hero-visual.hero-capa::before,.hero-visual.hero-capa::after{transition:opacity .35s}
