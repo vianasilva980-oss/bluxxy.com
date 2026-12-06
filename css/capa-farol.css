@@ -265,4 +265,4 @@ code{background:color-mix(in srgb,rgba(11,27,51,.07) calc(var(--td)*100%),rgba(2
 .mare .tras{fill:color-mix(in srgb,#4aa9c4 calc(var(--td)*100%),#2f9fb0);opacity:calc(.35 + .1*var(--td))}
 
 html.tt-claro{--tt:1}
-.hero-visual.hero-capa::before,.hero-visual.hero-capa::after{transition:opacity .35s}
+.hero-visual.hero-capa::before,.hero-visual.hero-capa::after{transition:none}
