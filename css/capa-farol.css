@@ -206,7 +206,7 @@ html.sem-anim-farol .capa-liq .cl-feixes{display:none}
 .hero-copy{max-width:560px;position:relative;z-index:2}
 .hero-visual.hero-capa{position:static;z-index:auto}
 .hero-visual.hero-capa .capa-farol{position:absolute;inset:0;height:auto;width:100%;border-radius:0;border:0;box-shadow:none;z-index:0}
-.hero-visual.hero-capa::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,15,29,.94) 0,rgba(6,15,29,.82) 34%,rgba(6,15,29,.15) 68%,transparent 100%)}
+.hero-visual.hero-capa::after{display:none}
 .mare{display:none}
 .cl-cena-btn,.cl-info-btn,.cl-signo-btn{z-index:5}
 }
@@ -258,8 +258,8 @@ body{background:radial-gradient(1000px 500px at 10% -10%,rgba(53,calc(216 - 48*v
 .section-alt{background:linear-gradient(180deg,color-mix(in srgb,rgba(255,255,255,.55) calc(var(--td)*100%),rgba(10,24,48,.35)),color-mix(in srgb,rgba(255,255,255,.2) calc(var(--td)*100%),rgba(10,24,48,.1)));border-top-color:color-mix(in srgb,rgba(120,160,210,.35) calc(var(--td)*100%),rgba(30,51,82,.4));border-bottom-color:color-mix(in srgb,rgba(120,160,210,.35) calc(var(--td)*100%),rgba(30,51,82,.4))}
 .site-footer{border-top-color:color-mix(in srgb,rgba(120,160,210,.45) calc(var(--td)*100%),rgba(30,51,82,.6))}
 .page-hero{border-bottom-color:color-mix(in srgb,rgba(120,160,210,.35) calc(var(--td)*100%),rgba(30,51,82,.4))}
-.hero-visual.hero-capa::after{background:linear-gradient(90deg,rgba(6,15,29,.95) 0,rgba(6,15,29,.9) 45%,rgba(6,15,29,.5) 66%,transparent 100%);opacity:calc(1 - var(--tt))}
-.hero-visual.hero-capa::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(234,244,255,.96) 0,rgba(234,244,255,.92) 45%,rgba(234,244,255,.5) 66%,transparent 100%);opacity:var(--tt)}
+.hero-visual.hero-capa::after{display:none}
+.hero-visual.hero-capa::before{display:none}
 .brand-logo,.hero-emblema{filter:invert(var(--tt)) brightness(calc(1 - .6*var(--tt))) sepia(var(--tt)) hue-rotate(calc(175deg*var(--tt))) saturate(calc(1 + 2.2*var(--tt))) drop-shadow(0 0 20px rgba(53,216,245,calc(.55 - .3*var(--td))))}
 code{background:color-mix(in srgb,rgba(11,27,51,.07) calc(var(--td)*100%),rgba(255,255,255,.06))}
 .mare .tras{fill:color-mix(in srgb,#4aa9c4 calc(var(--td)*100%),#2f9fb0);opacity:calc(.35 + .1*var(--td))}
